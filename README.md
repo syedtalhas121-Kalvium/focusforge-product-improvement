@@ -1,6 +1,6 @@
 # FocusForge Productivity
 
-FocusForge is a lightweight productivity application designed to help users manage their daily tasks. This repository serves as a starter project for students to explore, analyze, and improve both code architecture and product design.
+FocusForge is a lightweight productivity application designed to help users manage their daily tasks and turn completed work into visible progress.
 
 ---
 
@@ -11,8 +11,8 @@ FocusForge is a lightweight productivity application designed to help users mana
 - View a list of existing tasks
 - Mark tasks as completed
 
-### Motivation Mode
-A built-in feature that displays random motivational quotes intended to keep users inspired while working.
+### Progress Tracker
+The dashboard sidebar shows the percentage of tasks completed, the completed-task count, and the next incomplete task to focus on. The tracker updates immediately when tasks are added or completed.
 
 ---
 
@@ -81,38 +81,24 @@ The application should now be running locally.
 
 ## Project Goal
 
-FocusForge is designed to help users stay organized and productive by managing their daily tasks.
-
-The application currently includes a feature called Motivation Mode, which displays motivational quotes in the interface.
+FocusForge is designed to help users stay organized and productive by managing their daily tasks. The dashboard supports this goal by turning task completion into actionable feedback instead of displaying unrelated motivational quotes.
 
 ---
 
-## Your Challenge
+## Product Improvement
 
-During a recent product review, the team raised questions about the usefulness of the Motivation Mode feature.
+The original Motivation Mode displayed a random hardcoded quote and refreshed it every five seconds. It did not use task context or help users choose their next action. This challenge replaces it with a task-aware Progress Tracker that shows completion progress and surfaces the next incomplete task.
 
-Although the feature was originally introduced to encourage productivity, it is unclear whether displaying motivational quotes actually helps users manage and complete their tasks more effectively.
-
-Your objective is to investigate the current implementation of this feature and evaluate whether it meaningfully contributes to the product's goal.
-
-If the feature does not provide real value, consider how the application could be improved to better support focused and productive work.
-
-Your solution should integrate with the existing codebase and improve the overall product experience without breaking the current functionality of the application.
+The design and implementation reasoning are documented in [`Changes.md`](./Changes.md).
 
 ---
 
-## Submission Expectations
+## Verification
 
-When completing this challenge, ensure that:
+From the `client` directory, run:
 
-- The application continues to run correctly
-- Any improvements integrate properly with the existing structure
-- Your reasoning and changes are documented in `Changes.md`
+```bash
+npm run build
+```
 
----
-
-## Notes
-
-In real engineering environments, developers often inherit features that were built with good intentions but may not ultimately improve the product experience.
-
-This challenge focuses on evaluating existing functionality and making thoughtful improvements to the product.
+The command should complete successfully and produce the Vite production bundle.
