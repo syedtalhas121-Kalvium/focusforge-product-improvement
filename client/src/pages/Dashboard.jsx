@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import AddTask from "../components/AddTask";
 import TaskList from "../components/TaskList";
-import MotivationWidget from "../components/MotivationWidget";
+import ProgressTracker from "../components/ProgressTracker";
 import { getTasks } from "../api/taskApi";
 
 export default function Dashboard() {
@@ -31,20 +31,30 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <header>
-        <h1>FocusForge</h1>
-        <p>Stay focused, stay productive.</p>
+      <header className="dashboard-header">
+        <div>
+          <p className="eyebrow">Your daily workspace</p>
+          <h1>FocusForge</h1>
+          <p>Turn your next task into visible progress.</p>
+        </div>
+        <div className="header-mark" aria-hidden="true">FF</div>
       </header>
 
       <div className="main-content">
         <div className="task-section">
-          <h2>Task Manager</h2>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Make progress</p>
+              <h2>Task manager</h2>
+            </div>
+            <span className="task-count">{tasks.length} {tasks.length === 1 ? "task" : "tasks"}</span>
+          </div>
           <AddTask onTaskAdded={handleTaskAdded} />
           <TaskList tasks={tasks} onTaskUpdated={handleTaskUpdated} />
         </div>
 
         <aside className="sidebar">
-          <MotivationWidget />
+          <ProgressTracker tasks={tasks} />
         </aside>
       </div>
     </div>
